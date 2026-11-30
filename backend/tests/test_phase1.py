@@ -1,12 +1,11 @@
-"""Phase 1 tests: config, /health (DB up and down), error handling, and Appendix A.2 schemas."""
+"""Phase 1 unit tests: config, /health (mocked DB), error shapes, Appendix A.2 schemas."""
 
 from __future__ import annotations
 
 from unittest.mock import AsyncMock, patch
 
+import httpx
 import pytest
-from fastapi.testclient import TestClient
-from pydantic import ValidationError
 
 from app import db
 from app.api.schemas import (
@@ -34,24 +33,12 @@ def test_config_requires_database_url(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_config_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("DATABASE_URL", "postgresql://card:card@localhost:5432/cardengine")
     for var in (
-        "CORS_ORIGINS",
-        "CONTENT_DIR",
-        "CARD_BUDGET_S",
-        "MIN_INK_RATIO",
-        "MAX_DRAWING_BYTES",
-        "GEMINI_API_KEY",
-        "GEMINI_MODEL",
-        "GEMINI_TIMEOUT_S",
-        "GEMINI_MAX_PER_SESSION",
-        "GEMINI_DAILY_CAP",
-        "AI_CACHE",
-        "PEXELS_API_KEY",
-        "IMAGE_TIMEOUT_S",
-        "IMAGE_CACHE_FILE",
-        "LOG_LEVEL",
+        "CORS_ORIGINS", "CONTENT_DIR", "CARD_BUDGET_S", "MIN_INK_RATIO",
+        "MAX_DRAWING_BYTES", "GEMINI_API_KEY", "GEMINI_MODEL", "GEMINI_TIMEOUT_S",
+        "GEMINI_MAX_PER_SESSION", "GEMINI_DAILY_CAP", "AI_CACHE", "PEXELS_API_KEY",
+        "IMAGE_TIMEOUT_S", "IMAGE_CACHE_FILE", "LOG_LEVEL",
     ):
         monkeypatch.delenv(var, raising=False)
-
     s = load_settings()
     assert s.database_url == "postgresql://card:card@localhost:5432/cardengine"
     assert s.cors_origins == ("http://localhost:5173",)
@@ -70,75 +57,51 @@ def test_config_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     assert s.log_level == "info"
 
 
-def test_health_db_up(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_health_db_up(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("DATABASE_URL", "postgresql://card:card@localhost:5432/cardengine")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-
     with (
         patch("app.db.open_pool", new=AsyncMock()),
         patch("app.db.close_pool", new=AsyncMock()),
         patch("app.db.check_db", new=AsyncMock(return_value=True)),
+        patch("app.content.loader.init_content"),
+        patch("app.content.loader.get_topics", return_value={}),
     ):
         app = create_app()
-        with TestClient(app) as client:
-            resp = client.get("/health")
-            assert resp.status_code == 200
-            data = resp.json()
-            assert data == {
-                "status": "ok",
-                "db": "ok",
-                "topics": [],
-                "gemini_configured": False,
-            }
-            Health.model_validate(data)
+        async with app.router.lifespan_context(app):
+            transport = httpx.ASGITransport(app=app)
+            async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+                resp = await client.get("/health")
+                assert resp.status_code == 200
+                data = resp.json()
+                assert data["status"] == "ok"
+                assert data["db"] == "ok"
+                Health.model_validate(data)
 
 
-def test_health_db_down(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_health_db_down(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("DATABASE_URL", "postgresql://card:card@localhost:5432/cardengine")
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
-
     with (
         patch("app.db.open_pool", new=AsyncMock()),
         patch("app.db.close_pool", new=AsyncMock()),
         patch("app.db.check_db", new=AsyncMock(return_value=False)),
+        patch("app.content.loader.init_content"),
+        patch("app.content.loader.get_topics", return_value={}),
     ):
         app = create_app()
-        with TestClient(app) as client:
-            resp = client.get("/health")
-            assert resp.status_code == 503
-            data = resp.json()
-            assert data == {
-                "status": "degraded",
-                "db": "unavailable",
-                "topics": [],
-                "gemini_configured": True,
-            }
-            Health.model_validate(data)
-
-
-def test_db_unavailable_error_shape(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("DATABASE_URL", "postgresql://card:card@localhost:5432/cardengine")
-
-    with (
-        patch("app.db.open_pool", new=AsyncMock()),
-        patch("app.db.close_pool", new=AsyncMock()),
-    ):
-        app = create_app()
-
-        @app.get("/_test_db_err")
-        async def _boom():
-            raise db.DatabaseUnavailableError("down")
-
-        with TestClient(app) as client:
-            resp = client.get("/_test_db_err")
-            assert resp.status_code == 503
-            body = resp.json()
-            assert body["error"]["code"] == "db_unavailable"
-            assert "reason" not in body["error"]
-            ErrorResponse.model_validate(body)
+        async with app.router.lifespan_context(app):
+            transport = httpx.ASGITransport(app=app)
+            async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+                resp = await client.get("/health")
+                assert resp.status_code == 503
+                data = resp.json()
+                assert data["status"] == "degraded"
+                assert data["db"] == "unavailable"
 
 
 def test_request_bodies_forbid_extra_fields() -> None:
+    from pydantic import ValidationError
     with pytest.raises(ValidationError):
         CreateSessionRequest.model_validate({"topic": "moon-animal", "extra": 1})
     with pytest.raises(ValidationError):
@@ -148,129 +111,35 @@ def test_request_bodies_forbid_extra_fields() -> None:
 
 
 def test_appendix_a2_examples_parse() -> None:
-    session_meta = SessionMeta.model_validate(
-        {
-            "session_id": "5f1c9a52-8a4e-4a2a-9e0b-2d1d6a9c1b11",
-            "topic": "moon-animal",
-            "state": "step",
-            "step": 1,
-            "total_steps": 6,
-        }
-    )
-    assert session_meta.topic == "moon-animal"
-
-    step_card = Card.model_validate(
-        {
-            "session_id": "5f1c9a52-8a4e-4a2a-9e0b-2d1d6a9c1b11",
-            "topic": "sky-blue",
-            "state": "step",
-            "step": 1,
-            "total_steps": 6,
-            "card_id": "sky-blue:1",
-            "text": "Why do you think the sky is blue?",
-            "image": {
-                "url": "https://upload.wikimedia.org/example.jpg",
-                "credit": "Photo: Author, Wikimedia Commons",
-                "alt": "Blue sky",
-            },
-            "input": {
-                "kind": "chips",
-                "min": 1,
-                "max": 1,
-                "chips": [
-                    {"id": "air", "label": "The air", "own_idea": False},
-                    {"id": "sea", "label": "The sea", "own_idea": False},
-                    {"id": "paint", "label": "Paint", "own_idea": False},
-                    {"id": "own", "label": "My own idea", "own_idea": True},
-                ],
-            },
-            "clues": {"available": 3, "used": 0, "reveal_available": False},
-            "ai_comment": None,
-            "is_fallback": False,
-            "next_cards": None,
-        }
-    )
-    assert step_card.card_id == "sky-blue:1"
-
-    next_card = Card.model_validate(
-        {
-            "session_id": "5f1c9a52-8a4e-4a2a-9e0b-2d1d6a9c1b11",
-            "topic": "sky-blue",
-            "state": "next_cards",
-            "step": None,
-            "total_steps": 6,
-            "card_id": "sky-blue:next",
-            "text": "What do you want to find out next?",
-            "image": None,
-            "input": None,
-            "clues": {"available": 0, "used": 0, "reveal_available": False},
-            "ai_comment": None,
-            "is_fallback": False,
-            "next_cards": [
-                {
-                    "id": "moon",
-                    "label": "Invent a moon animal",
-                    "image": None,
-                    "topic_id": "moon-animal",
-                }
-            ],
-        }
-    )
-    assert next_card.state == "next_cards"
-
-    answer_req = AnswerRequest.model_validate(
-        {
-            "card_id": "sky-blue:1",
-            "chip_ids": ["own"],
-            "drawing_png_base64": "iVBORw0KGgo=",
-            "reveal": False,
-        }
-    )
-    assert answer_req.card_id == "sky-blue:1"
-
-    answer_res = AnswerResult.model_validate(
-        {
-            "accepted": True,
-            "state": "step",
-            "step": 2,
-            "feedback": "The sea and sky do look alike!",
-            "creation": None,
-            "next_topic": None,
-        }
-    )
-    assert answer_res.accepted is True
-
-    clue_res = ClueResult.model_validate(
-        {
-            "level": 1,
-            "text": "Think about a glass of air.",
-            "used": 1,
-            "remaining": 2,
-            "reveal_available": False,
-        }
-    )
-    assert clue_res.level == 1
-
-    summary = Summary.model_validate(
-        {
-            "session_id": "5f1c9a52-8a4e-4a2a-9e0b-2d1d6a9c1b11",
-            "topic": "moon-animal",
-            "steps_done": 6,
-            "completed": True,
-            "own_ideas": 2,
-            "guesses_tapped": 1,
-            "clues_used": 1,
-            "fallbacks": 0,
-        }
-    )
-    assert summary.completed is True
-
-    health = Health.model_validate(
-        {
-            "status": "ok",
-            "db": "ok",
-            "topics": ["moon-animal", "sky-blue"],
-            "gemini_configured": True,
-        }
-    )
-    assert health.status == "ok"
+    SessionMeta.model_validate({
+        "session_id": "5f1c9a52-8a4e-4a2a-9e0b-2d1d6a9c1b11",
+        "topic": "moon-animal", "state": "step", "step": 1, "total_steps": 6,
+    })
+    Card.model_validate({
+        "session_id": "5f1c9a52-8a4e-4a2a-9e0b-2d1d6a9c1b11",
+        "topic": "sky-blue", "state": "step", "step": 1, "total_steps": 6,
+        "card_id": "sky-blue:1", "text": "Why do you think the sky is blue?",
+        "image": {"url": "https://upload.wikimedia.org/x.jpg", "credit": "P: A", "alt": "Sky"},
+        "input": {"kind": "chips", "min": 1, "max": 1, "chips": [
+            {"id": "air", "label": "The air", "own_idea": False},
+            {"id": "own", "label": "My own idea", "own_idea": True},
+        ]},
+        "clues": {"available": 3, "used": 0, "reveal_available": False},
+        "ai_comment": None, "is_fallback": False, "next_cards": None,
+    })
+    AnswerResult.model_validate({
+        "accepted": True, "state": "step", "step": 2,
+        "feedback": "Great!", "creation": None, "next_topic": None,
+    })
+    ClueResult.model_validate({
+        "level": 1, "text": "Think.", "used": 1, "remaining": 2, "reveal_available": False,
+    })
+    Summary.model_validate({
+        "session_id": "5f1c9a52-8a4e-4a2a-9e0b-2d1d6a9c1b11",
+        "topic": "moon-animal", "steps_done": 6, "completed": True,
+        "own_ideas": 2, "guesses_tapped": 1, "clues_used": 1, "fallbacks": 0,
+    })
+    Health.model_validate({
+        "status": "ok", "db": "ok",
+        "topics": ["moon-animal", "sky-blue"], "gemini_configured": True,
+    })

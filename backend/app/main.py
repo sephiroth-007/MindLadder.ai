@@ -18,9 +18,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app import db
 from app.api.schemas import ErrorDetail, ErrorResponse, Health
 from app.config import Settings, load_settings
-
-if sys.platform == "win32":
-    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+from app.content import loader as content_loader
 
 logger = logging.getLogger("cardengine")
 
@@ -55,6 +53,15 @@ async def lifespan(app: FastAPI):
     _configure_logging(settings.log_level)
     app.state.settings = settings
     app.state.topics = []
+
+    # Load content — raises ValueError if any file is invalid (D10)
+    try:
+        content_loader.init_content(settings.content_dir)
+    except ValueError as exc:
+        # Fail hard at startup if content is invalid
+        raise RuntimeError(f"Content validation failed: {exc}") from exc
+
+    app.state.topics = list(content_loader.get_topics().keys())
 
     await db.open_pool(settings.database_url)
     logger.info(
@@ -143,6 +150,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "internal_error",
             "An internal error occurred.",
         )
+
+    # Include API router (sessions, card, answer, clue, summary)
+    from app.api.router import router as _api_router  # noqa: PLC0415
+    application.include_router(_api_router)
 
     @application.get("/health", response_model=Health)
     async def health(request: Request):
