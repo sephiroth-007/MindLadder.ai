@@ -1,0 +1,4 @@
+# Ignore ad-hoc local dumps; demo.sql is tracked in Phase 8
+*.dump
+local.sql
+
