@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: cardengine
+      POSTGRES_USER: card
+      POSTGRES_PASSWORD: card
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U card -d cardengine"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    image: postgres:16
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://card:card@db:5432/cardengine
+    volumes:
+      - ../database:/database:ro
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        set -e
+        for f in /database/migrations/*.sql; do
+          echo "Applying $$(basename $$f)..."
+          psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$$f"
+        done
+        echo "Migrations complete."
+    restart: "no"
+
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://card:card@db:5432/cardengine
+    ports:
+      - "8000:8000"
+
+  # web:
+  #   build:
+  #     context: ../web
+  #     dockerfile: Dockerfile
+  #   depends_on:
+  #     - backend
+  #   ports:
+  #     - "5173:5173"
+  #   environment:
+  #     VITE_API_URL: http://backend:8000
+
+volumes:
+  pgdata:

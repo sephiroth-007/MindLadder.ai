@@ -1,0 +1,98 @@
+{
+  "moon surface craters": {
+    "url": "https://images-assets.nasa.gov/image/as08-14-2506/as08-14-2506~medium.jpg",
+    "credit": "Photo: JSC, NASA",
+    "alt": "moon surface craters",
+    "source": "nasa"
+  },
+  "astronaut walking": {
+    "url": "https://images-assets.nasa.gov/image/s65-27487/s65-27487~medium.jpg",
+    "credit": "Photo: JSC, NASA",
+    "alt": "astronaut walking",
+    "source": "nasa"
+  },
+  "astronaut oxygen tank": {
+    "url": "https://images-assets.nasa.gov/image/MAF_20220727_CS3_LoxDomeLift04/MAF_20220727_CS3_LoxDomeLift04~medium.jpg",
+    "credit": "Photo: Michael DeMocker, NASA",
+    "alt": "astronaut oxygen tank",
+    "source": "nasa"
+  },
+  "bird flying sky": {
+    "url": "https://images-assets.nasa.gov/image/04pd2332/04pd2332~medium.jpg",
+    "credit": "Photo: NASA or National Aeronautics and Space A, NASA",
+    "alt": "bird flying sky",
+    "source": "nasa"
+  },
+  "astronaut jumping moon": {
+    "url": "https://images-assets.nasa.gov/image/LRC-1965-B701_P-05113/LRC-1965-B701_P-05113~medium.jpg",
+    "credit": "Photo: NASA, NASA",
+    "alt": "astronaut jumping moon",
+    "source": "nasa"
+  },
+  "apollo astronaut moon": {
+    "url": "https://images-assets.nasa.gov/image/as12-46-6728/as12-46-6728~large.jpg",
+    "credit": "Photo: NASA, NASA",
+    "alt": "apollo astronaut moon",
+    "source": "nasa"
+  },
+  "astronaut spacesuit": {
+    "url": "https://images-assets.nasa.gov/image/iss054e022341/iss054e022341~medium.jpg",
+    "credit": "Photo: JSC, NASA",
+    "alt": "astronaut spacesuit",
+    "source": "nasa"
+  },
+  "blue sky": {
+    "url": "https://images-assets.nasa.gov/image/EC05-0186-28/EC05-0186-28~medium.jpg",
+    "credit": "Photo: NASA/Tom Tschida, NASA",
+    "alt": "blue sky",
+    "source": "nasa"
+  },
+  "white clouds sky": {
+    "url": "https://images-assets.nasa.gov/image/PIA09170/PIA09170~thumb.jpg",
+    "credit": "Photo: JPL, NASA",
+    "alt": "white clouds sky",
+    "source": "nasa"
+  },
+  "rainbow sky": {
+    "url": "https://images-assets.nasa.gov/image/KSC-20251218-PH-JBS01_0010/KSC-20251218-PH-JBS01_0010~large.jpg",
+    "credit": "Photo: NASA/Ben Smegelsky, NASA",
+    "alt": "rainbow sky",
+    "source": "nasa"
+  },
+  "blue sky clouds": {
+    "url": "https://images-assets.nasa.gov/image/KSC-03pd3170/KSC-03pd3170~medium.jpg",
+    "credit": "Photo: KSC, NASA",
+    "alt": "blue sky clouds",
+    "source": "nasa"
+  },
+  "desert blue sky": {
+    "url": "https://images-assets.nasa.gov/image/ED07-0038-052/ED07-0038-052~medium.jpg",
+    "credit": "Photo: NASA/Tony Landis, NASA",
+    "alt": "desert blue sky",
+    "source": "nasa"
+  },
+  "sunset red sky": {
+    "url": "https://images-assets.nasa.gov/image/KSC-08pd3185/KSC-08pd3185~medium.jpg",
+    "credit": "Photo: KSC, NASA",
+    "alt": "sunset red sky",
+    "source": "nasa"
+  },
+  "earth atmosphere": {
+    "url": "https://images-assets.nasa.gov/image/iss035e014335/iss035e014335~medium.jpg",
+    "credit": "Photo: Chris Hadfield, NASA",
+    "alt": "earth atmosphere",
+    "source": "nasa"
+  },
+  "prism sunlight": {
+    "url": "https://images-assets.nasa.gov/image/s40-612-005/s40-612-005~medium.jpg",
+    "credit": "Photo: JSC, NASA",
+    "alt": "prism sunlight",
+    "source": "nasa"
+  },
+  "blue sky sunlight": {
+    "url": "https://images-assets.nasa.gov/image/KSC-00pp0096/KSC-00pp0096~medium.jpg",
+    "credit": "Photo: KSC, NASA",
+    "alt": "blue sky sunlight",
+    "source": "nasa"
+  }
+}

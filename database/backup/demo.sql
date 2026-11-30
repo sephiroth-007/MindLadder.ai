@@ -1,0 +1,107 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict z9HAC76NJlqMJuip9Uo40Xi4s1Mj6iGLVWiY8ZcmPJ1lefSpen8oZ5LV9JLndNl
+
+-- Dumped from database version 18.4
+-- Dumped by pg_dump version 18.4
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- Data for Name: sessions; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.sessions (id, topic, step, path, clue_level, ai_calls, created_at, completed_at) FROM stdin;
+00000000-0000-4000-8000-000000000001	moon-animal	7	no_nose	0	1	2026-11-30 07:13:13.668087+05	2026-11-30 07:21:13.668087+05
+00000000-0000-4000-8000-000000000002	moon-animal	7	legs	0	1	2026-11-30 08:13:13.668087+05	2026-11-30 08:23:13.668087+05
+00000000-0000-4000-8000-000000000003	moon-animal	7	fur	0	0	2026-11-30 09:13:13.668087+05	2026-11-30 09:22:13.668087+05
+00000000-0000-4000-8000-000000000004	moon-animal	4	wings	2	1	2026-11-30 10:13:13.668087+05	\N
+00000000-0000-4000-8000-000000000005	moon-animal	2	\N	1	1	2026-11-30 11:13:13.668087+05	\N
+00000000-0000-4000-8000-000000000006	moon-animal	7	no_nose	0	1	2026-11-30 12:13:13.668087+05	2026-11-30 12:20:13.668087+05
+00000000-0000-4000-8000-000000000007	sky-blue	7	air	0	0	2026-11-30 08:13:13.668087+05	2026-11-30 08:19:13.668087+05
+00000000-0000-4000-8000-000000000008	sky-blue	7	sea	0	0	2026-11-30 09:13:13.668087+05	2026-11-30 09:18:13.668087+05
+00000000-0000-4000-8000-000000000009	sky-blue	7	own	0	1	2026-11-30 10:13:13.668087+05	2026-11-30 10:21:13.668087+05
+00000000-0000-4000-8000-000000000010	sky-blue	5	paint	1	0	2026-11-30 11:13:13.668087+05	\N
+00000000-0000-4000-8000-000000000011	sky-blue	7	air	0	0	2026-11-30 12:13:13.668087+05	2026-11-30 12:18:13.668087+05
+00000000-0000-4000-8000-000000000012	sky-blue	3	sea	3	0	2026-11-30 12:43:13.668087+05	\N
+\.
+
+
+--
+-- Data for Name: events; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.events (id, session_id, type, card_no, payload, created_at) FROM stdin;
+1	00000000-0000-4000-8000-000000000001	session_started	\N	{"topic": "moon-animal"}	2026-11-30 13:13:13.676217+05
+2	00000000-0000-4000-8000-000000000001	card_viewed	1	{"topic": "moon-animal", "card_id": "moon-animal:1"}	2026-11-30 13:13:13.676217+05
+3	00000000-0000-4000-8000-000000000001	own_idea_submitted	1	{"topic": "moon-animal"}	2026-11-30 13:13:13.676217+05
+4	00000000-0000-4000-8000-000000000001	clue_used	3	{"level": 1}	2026-11-30 13:13:13.676217+05
+5	00000000-0000-4000-8000-000000000001	session_completed	6	{"topic": "moon-animal", "clues_total": 1}	2026-11-30 13:13:13.676217+05
+6	00000000-0000-4000-8000-000000000002	session_started	\N	{"topic": "moon-animal"}	2026-11-30 13:13:13.676217+05
+7	00000000-0000-4000-8000-000000000002	card_viewed	1	{"topic": "moon-animal", "card_id": "moon-animal:1"}	2026-11-30 13:13:13.676217+05
+8	00000000-0000-4000-8000-000000000002	own_idea_submitted	1	{"topic": "moon-animal"}	2026-11-30 13:13:13.676217+05
+9	00000000-0000-4000-8000-000000000002	session_completed	6	{"topic": "moon-animal", "clues_total": 0}	2026-11-30 13:13:13.676217+05
+10	00000000-0000-4000-8000-000000000003	session_started	\N	{"topic": "moon-animal"}	2026-11-30 13:13:13.676217+05
+11	00000000-0000-4000-8000-000000000003	own_idea_submitted	1	{"topic": "moon-animal"}	2026-11-30 13:13:13.676217+05
+12	00000000-0000-4000-8000-000000000003	fallback_card_shown	4	{"reason": "image"}	2026-11-30 13:13:13.676217+05
+13	00000000-0000-4000-8000-000000000003	session_completed	6	{"topic": "moon-animal", "clues_total": 0}	2026-11-30 13:13:13.676217+05
+14	00000000-0000-4000-8000-000000000004	session_started	\N	{"topic": "moon-animal"}	2026-11-30 13:13:13.676217+05
+15	00000000-0000-4000-8000-000000000004	own_idea_submitted	1	{"topic": "moon-animal"}	2026-11-30 13:13:13.676217+05
+16	00000000-0000-4000-8000-000000000004	clue_used	4	{"level": 1}	2026-11-30 13:13:13.676217+05
+17	00000000-0000-4000-8000-000000000004	clue_used	4	{"level": 2}	2026-11-30 13:13:13.676217+05
+18	00000000-0000-4000-8000-000000000005	session_started	\N	{"topic": "moon-animal"}	2026-11-30 13:13:13.676217+05
+19	00000000-0000-4000-8000-000000000005	own_idea_submitted	1	{"topic": "moon-animal"}	2026-11-30 13:13:13.676217+05
+20	00000000-0000-4000-8000-000000000005	clue_used	2	{"level": 1}	2026-11-30 13:13:13.676217+05
+21	00000000-0000-4000-8000-000000000006	session_started	\N	{"topic": "moon-animal"}	2026-11-30 13:13:13.676217+05
+22	00000000-0000-4000-8000-000000000006	own_idea_submitted	1	{"topic": "moon-animal"}	2026-11-30 13:13:13.676217+05
+23	00000000-0000-4000-8000-000000000006	session_completed	6	{"topic": "moon-animal", "clues_total": 0}	2026-11-30 13:13:13.676217+05
+24	00000000-0000-4000-8000-000000000007	session_started	\N	{"topic": "sky-blue"}	2026-11-30 13:13:13.676217+05
+25	00000000-0000-4000-8000-000000000007	card_viewed	1	{"topic": "sky-blue", "card_id": "sky-blue:1"}	2026-11-30 13:13:13.676217+05
+26	00000000-0000-4000-8000-000000000007	guess_chip_tapped	1	{"chip_id": "air"}	2026-11-30 13:13:13.676217+05
+27	00000000-0000-4000-8000-000000000007	session_completed	6	{"topic": "sky-blue", "clues_total": 0}	2026-11-30 13:13:13.676217+05
+28	00000000-0000-4000-8000-000000000008	session_started	\N	{"topic": "sky-blue"}	2026-11-30 13:13:13.676217+05
+29	00000000-0000-4000-8000-000000000008	guess_chip_tapped	1	{"chip_id": "sea"}	2026-11-30 13:13:13.676217+05
+30	00000000-0000-4000-8000-000000000008	session_completed	6	{"topic": "sky-blue", "clues_total": 0}	2026-11-30 13:13:13.676217+05
+31	00000000-0000-4000-8000-000000000009	session_started	\N	{"topic": "sky-blue"}	2026-11-30 13:13:13.676217+05
+32	00000000-0000-4000-8000-000000000009	own_idea_submitted	1	{"topic": "sky-blue"}	2026-11-30 13:13:13.676217+05
+33	00000000-0000-4000-8000-000000000009	clue_used	1	{"level": 1}	2026-11-30 13:13:13.676217+05
+34	00000000-0000-4000-8000-000000000009	session_completed	6	{"topic": "sky-blue", "clues_total": 1}	2026-11-30 13:13:13.676217+05
+35	00000000-0000-4000-8000-000000000010	session_started	\N	{"topic": "sky-blue"}	2026-11-30 13:13:13.676217+05
+36	00000000-0000-4000-8000-000000000010	guess_chip_tapped	1	{"chip_id": "paint"}	2026-11-30 13:13:13.676217+05
+37	00000000-0000-4000-8000-000000000010	fallback_card_shown	3	{"reason": "timeout"}	2026-11-30 13:13:13.676217+05
+38	00000000-0000-4000-8000-000000000011	session_started	\N	{"topic": "sky-blue"}	2026-11-30 13:13:13.676217+05
+39	00000000-0000-4000-8000-000000000011	guess_chip_tapped	1	{"chip_id": "air"}	2026-11-30 13:13:13.676217+05
+40	00000000-0000-4000-8000-000000000011	session_completed	6	{"topic": "sky-blue", "clues_total": 0}	2026-11-30 13:13:13.676217+05
+41	00000000-0000-4000-8000-000000000012	session_started	\N	{"topic": "sky-blue"}	2026-11-30 13:13:13.676217+05
+42	00000000-0000-4000-8000-000000000012	guess_chip_tapped	1	{"chip_id": "sea"}	2026-11-30 13:13:13.676217+05
+43	00000000-0000-4000-8000-000000000012	clue_used	3	{"level": 1}	2026-11-30 13:13:13.676217+05
+44	00000000-0000-4000-8000-000000000012	clue_used	3	{"level": 2}	2026-11-30 13:13:13.676217+05
+45	00000000-0000-4000-8000-000000000012	clue_used	3	{"level": 3}	2026-11-30 13:13:13.676217+05
+\.
+
+
+--
+-- Name: events_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.events_id_seq', 45, true);
+
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict z9HAC76NJlqMJuip9Uo40Xi4s1Mj6iGLVWiY8ZcmPJ1lefSpen8oZ5LV9JLndNl
+
