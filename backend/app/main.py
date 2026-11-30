@@ -15,10 +15,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app import db
+from app import content, db
 from app.api.schemas import ErrorDetail, ErrorResponse, Health
 from app.config import Settings, load_settings
+<<<<<<< HEAD
+from app.limits import BodySizeMiddleware
+
+if sys.platform == "win32":
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+=======
 from app.content import loader as content_loader
+>>>>>>> main
 
 logger = logging.getLogger("cardengine")
 
@@ -88,6 +95,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version="0.1.0",
         lifespan=lifespan,
     )
+    if settings is not None:
+        application.state.settings = settings
+        application.state.topics = []
 
     application.add_middleware(
         CORSMiddleware,
@@ -96,6 +106,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    # Body size cap (Phase 4) — applied after CORS so CORS preflight isn't capped
+    max_drawing_bytes = int(os.getenv("MAX_DRAWING_BYTES", "300000"))
+    application.add_middleware(BodySizeMiddleware, max_bytes=max_drawing_bytes)
+
+    # Wire up the sessions router
+    from app.api.sessions import router as sessions_router  # noqa: PLC0415
+    application.include_router(sessions_router)
 
     @application.middleware("http")
     async def request_logging_middleware(request: Request, call_next):
