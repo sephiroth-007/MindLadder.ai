@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kids Creativity Card Engine Topic",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "next_text", "steps", "next_cards"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "next_text": {"type": "string", "minLength": 1},
+    "steps": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {"$ref": "#/$defs/step"}
+    },
+    "next_cards": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/next_card"}
+    }
+  },
+  "$defs": {
+    "text_or_map": {
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "string", "minLength": 1}
+        }
+      ]
+    },
+    "nullable_text_or_map": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "string", "minLength": 1}
+        }
+      ]
+    },
+    "chip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "label": {"type": "string", "minLength": 1},
+        "own_idea": {"type": "boolean"}
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {"type": "string", "enum": ["draw", "chips", "multi_chips", "ack"]},
+        "min": {"type": "integer", "minimum": 0},
+        "max": {"type": "integer", "minimum": 1},
+        "chips": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/chip"}
+        }
+      }
+    },
+    "canned_ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["praise", "question"],
+      "properties": {
+        "praise": {"type": "string", "minLength": 1},
+        "question": {"type": "string", "minLength": 1}
+      }
+    },
+    "creation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "image_query"],
+      "properties": {
+        "text": {"$ref": "#/$defs/text_or_map"},
+        "image_query": {"$ref": "#/$defs/nullable_text_or_map"}
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n",
+        "input",
+        "text",
+        "image_query",
+        "image_source",
+        "sets_path",
+        "path_map",
+        "default_path",
+        "guess_step",
+        "ai_on_answer",
+        "show_ai_comment",
+        "canned_ai",
+        "clues",
+        "feedback",
+        "creation"
+      ],
+      "properties": {
+        "n": {"type": "integer", "minimum": 1, "maximum": 6},
+        "input": {"$ref": "#/$defs/input"},
+        "text": {"$ref": "#/$defs/text_or_map"},
+        "image_query": {"$ref": "#/$defs/nullable_text_or_map"},
+        "image_source": {"type": ["string", "null"], "enum": ["wikimedia", "nasa", "pexels", null]},
+        "sets_path": {"type": "boolean"},
+        "path_map": {
+          "type": ["object", "null"],
+          "additionalProperties": {"type": "string", "minLength": 1}
+        },
+        "default_path": {"type": ["string", "null"]},
+        "guess_step": {"type": "boolean"},
+        "ai_on_answer": {"type": "boolean"},
+        "show_ai_comment": {"type": "boolean"},
+        "canned_ai": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/canned_ai"}
+          ]
+        },
+        "clues": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "feedback": {
+          "type": ["object", "null"],
+          "additionalProperties": {"type": "string", "minLength": 1}
+        },
+        "creation": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/creation"}
+          ]
+        }
+      }
+    },
+    "next_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "image_query", "image_source", "topic_id"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "label": {"type": "string", "minLength": 1},
+        "image_query": {"type": ["string", "null"]},
+        "image_source": {"type": ["string", "null"], "enum": ["wikimedia", "nasa", "pexels", null]},
+        "topic_id": {"type": ["string", "null"]}
+      }
+    }
+  }
+}
+
