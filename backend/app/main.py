@@ -18,14 +18,11 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app import content, db
 from app.api.schemas import ErrorDetail, ErrorResponse, Health
 from app.config import Settings, load_settings
-<<<<<<< HEAD
 from app.limits import BodySizeMiddleware
 
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
-=======
 from app.content import loader as content_loader
->>>>>>> main
 
 logger = logging.getLogger("cardengine")
 

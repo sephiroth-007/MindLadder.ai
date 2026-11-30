@@ -4,9 +4,9 @@ import MicButton from './MicButton.jsx'
 // r = tilt (deg), y = vertical offset (px). soon = no content yet, shown dimmed and not clickable.
 const CARDS = [
   { id: 'clouds-white', label: 'Why are clouds white?', icon: '☁️', size: 'sm', r: -13, y: 40, g: 'linear-gradient(160deg,#2f7f98,#16384f)' },
-  { id: 'sky-blue', label: 'Why is the sky blue?', icon: '☀️', size: 'md', r: -6, y: 14, g: 'linear-gradient(160deg,#55b0f2,#1b4f9c)' },
-  { id: 'moon-animal', label: 'Invent a moon animal', icon: '🌙', size: 'lg', r: 0, y: -6, g: 'linear-gradient(160deg,#f3c957,#b8741a)' },
-  { id: 'rainbow', label: 'What is a rainbow?', icon: '🌈', size: 'md', r: 6, y: 14, g: 'linear-gradient(160deg,#3fb58a,#17614f)' },
+  { id: 'sky-blue', img: '/cards/blue_sky.jpeg', label: 'Why is the sky blue?', icon: '☀️', size: 'md', r: -6, y: 14, g: 'linear-gradient(160deg,#55b0f2,#1b4f9c)' },
+  { id: 'moon-animal', img: '/cards/moon.jpeg', label: 'Invent a moon animal', icon: '🌙', size: 'lg', r: 0, y: -6, g: 'linear-gradient(160deg,#f3c957,#b8741a)' },
+  { id: 'rainbow', img: '/cards/rainbow.jpeg', label: 'What is a rainbow?', icon: '🌈', size: 'md', r: 6, y: 14, g: 'linear-gradient(160deg,#3fb58a,#17614f)' },
   { id: 'sea-salty', label: 'Why is the sea salty?', icon: '🌊', size: 'sm', r: 13, y: 40, g: 'linear-gradient(160deg,#2a8fa6,#12405a)' },
 ]
 
@@ -38,8 +38,8 @@ export default function Picker({ topics, onAsk, asking, msg, canGen, onStart, on
         <div className="fan">
           {CARDS.map((c0, i) => { const c = { ...c0, soon: c0.soon || (topics && !topics.includes(c0.id)) }; return (
             <button key={c.id} disabled={c.soon} onClick={() => onStart(c.id)}
-              className={`fcard ${c.size} ${c.soon ? 'soon' : ''}`}
-              style={{ '--r': c.r + 'deg', '--y': c.y + 'px', '--i': i, background: c.g }}
+              className={`fcard ${c.size} ${c.soon ? 'soon' : ''} ${c.img ? 'has-img' : ''}`}
+              style={{ '--r': c.r + 'deg', '--y': c.y + 'px', '--i': i, background: c.img ? `url(${c.img}) center/cover no-repeat, ${c.g}` : c.g }}
               aria-label={c.soon ? c.label + ' (coming soon)' : c.label}>
               <span className="ficon">{c.icon}</span>
               <span className="flabel">{c.label}</span>
