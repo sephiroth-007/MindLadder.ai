@@ -1,34 +1,48 @@
 # Kids Creativity Card Engine
 
-A one-day prototype for the CNCF Peshawar hackathon. The child contributes first, clues are always available, and each card opens only after the child acts.
+A one-day prototype for the CNCF Peshawar hackathon that **encourages creativity** by letting children contribute first through taps and drawings while keeping all state on the server and storing nothing about the child.
 
-## Run the database
+## Run locally
 
-1. Copy the environment template:
+1. Start PostgreSQL (via Docker Compose or local PostgreSQL 16+):
+   ```bash
+   cp deploy/.env.example deploy/.env
+   docker compose -f deploy/docker-compose.yml up -d db
+   ```
+2. Export `DATABASE_URL`, apply migrations, validate content, and run database checks:
+   ```bash
+   export DATABASE_URL="postgresql://card:card@localhost:5432/cardengine"
+   ./database/migrate.sh
+   ./database/check.sh
+   python content/validate.py --paths
+   ```
+3. Start the backend from `backend/`:
+   ```bash
+   cd backend
+   pip install -r requirements.txt
+   uvicorn app.main:app --port 8000
+   ```
+4. Verify health: `curl http://localhost:8000/health`.
 
-```bash
-cp deploy/.env.example deploy/.env
-```
+## Database reset, seed, and demo backup
 
-2. Start PostgreSQL with Docker Compose:
-
-```bash
-docker compose -f deploy/docker-compose.yml up -d db
-```
-
-3. Export `DATABASE_URL` and run the migrations and constraint checks:
-
-```bash
-export DATABASE_URL="postgresql://card:card@localhost:5432/cardengine"
-./database/migrate.sh
-./database/check.sh
-```
-
-To reset all session and event data on `localhost`:
-
-```bash
-./database/reset.sh
-```
+- Reset all session and event data (`localhost` only unless `FORCE=1`):
+  ```bash
+  ./database/reset.sh
+  ```
+- Load 12 fake demo sessions across both topics:
+  ```bash
+  ./database/seed.sh
+  ```
+- Dump / restore a snapshot:
+  ```bash
+  ./database/dump.sh
+  ./database/restore.sh database/backup/demo.sql
+  ```
+- Verify all 7 event types exist after seeding or an e2e run:
+  ```bash
+  psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/checks/008_seven_events.sql
+  ```
 
 ## Hosted PostgreSQL (Supabase / Render)
 
@@ -71,5 +85,28 @@ Verify health: `curl http://localhost:8000/health`.
    curl http://localhost:8000/health
    ```
 
+## Environment variables
 
+| Variable | Default | Used by |
+| --- | --- | --- |
+| `DATABASE_URL` | none (required) | backend, migrate scripts |
+| `CORS_ORIGINS` | `http://localhost:5173` | backend |
+| `CONTENT_DIR` | `../content` | backend, prewarm |
+| `CARD_BUDGET_S` | `7` | backend |
+| `MIN_INK_RATIO` | `0.01` | backend |
+| `MAX_DRAWING_BYTES` | `300000` | backend |
+| `GEMINI_API_KEY` | empty (canned lines only) | backend |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | backend |
+| `GEMINI_TIMEOUT_S` | `8` | backend |
+| `GEMINI_MAX_PER_SESSION` | `6` | backend |
+| `GEMINI_DAILY_CAP` | `300` | backend |
+| `AI_CACHE` | `on` | backend |
+| `PEXELS_API_KEY` | empty (source skipped) | images |
+| `IMAGE_TIMEOUT_S` | `4` | images |
+| `IMAGE_CACHE_FILE` | `backend/images/cache.json` | images |
+| `LOG_LEVEL` | `info` | backend |
 
+## Cost limits & privacy
+
+- **Gemini API:** key via `GEMINI_API_KEY` env var only, max **6 calls per session** (`GEMINI_MAX_PER_SESSION`), **300 calls/day** global cap (`GEMINI_DAILY_CAP`), **8s timeout** (`GEMINI_TIMEOUT_S`), in-memory cache (`AI_CACHE=on`), and canned fallback lines if unavailable. Run backend as **1 replica** (`replicas: 1`).
+- **Privacy:** drawings are checked in memory and never stored in Postgres, disk, or logs; no child names or recordings are collected.
