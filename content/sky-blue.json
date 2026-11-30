@@ -1,240 +1,285 @@
 {
-  "id": "sky-blue",
-  "title": "Why is the sky blue?",
-  "next_text": "What do you want to find out next?",
-  "steps": [
-    {
-      "n": 1,
-      "input": {
-        "kind": "chips",
-        "min": 1,
-        "max": 1,
-        "chips": [
-          {"id": "sea", "label": "The sea", "own_idea": false},
-          {"id": "paint", "label": "Paint", "own_idea": false},
-          {"id": "air", "label": "The air", "own_idea": false},
-          {"id": "own", "label": "My own idea", "own_idea": true}
-        ]
-      },
-      "text": "Why do you think the sky is blue?",
-      "image_query": "blue sky",
-      "image_source": "wikimedia",
-      "sets_path": true,
-      "path_map": {
-        "sea": "sea",
-        "paint": "paint",
-        "air": "air",
-        "own": "own"
-      },
-      "default_path": "air",
-      "guess_step": true,
-      "ai_on_answer": true,
-      "show_ai_comment": false,
-      "canned_ai": null,
-      "clues": [
-        "Look up outside on a sunny day.",
-        "Think about what fills the space above us.",
-        "Pick any guess or draw your own idea."
-      ],
-      "feedback": {
-        "sea": "The sea and sky do look alike!",
-        "paint": "It really looks like blue paint!",
-        "air": "Air is everywhere above us!",
-        "own": "What a creative idea!"
-      },
-      "creation": null
-    },
-    {
-      "n": 2,
-      "input": {
-        "kind": "ack"
-      },
-      "text": {
-        "sea": "The sea and sky look alike, so let us test it.",
-        "paint": "The sky looks painted blue, so let us test it.",
-        "air": "Air fills the whole sky, so let us test it.",
-        "own": "That is a clever idea, so let us test it."
-      },
-      "image_query": "blue sky clouds",
-      "image_source": "wikimedia",
-      "sets_path": false,
-      "path_map": null,
-      "default_path": null,
-      "guess_step": false,
-      "ai_on_answer": false,
-      "show_ai_comment": true,
-      "canned_ai": {
-        "praise": "What an awesome sky idea!",
-        "question": "Does the sky ever change color?"
-      },
-      "clues": [
-        "Every great scientist tests their idea.",
-        "Think about how we can check it.",
-        "Tap Got it to run the test."
-      ],
-      "feedback": null,
-      "creation": null
-    },
-    {
-      "n": 3,
-      "input": {
-        "kind": "chips",
-        "min": 1,
-        "max": 1,
-        "chips": [
-          {"id": "yes", "label": "Yes"},
-          {"id": "no", "label": "No"},
-          {"id": "not_sure", "label": "Not sure"}
-        ]
-      },
-      "text": {
-        "sea": "Is the sky blue over a dry desert?",
-        "paint": "Is the sky always the same blue color?",
-        "air": "Does a glass of air look blue?",
-        "own": "Does the sky stay blue at sunset?"
-      },
-      "image_query": {
-        "sea": "desert blue sky",
-        "paint": "sunset red sky",
-        "air": "earth atmosphere",
-        "own": "sunset red sky"
-      },
-      "image_source": "wikimedia",
-      "sets_path": false,
-      "path_map": null,
-      "default_path": null,
-      "guess_step": false,
-      "ai_on_answer": false,
-      "show_ai_comment": false,
-      "canned_ai": null,
-      "clues": [
-        "Look closely at the picture.",
-        "Imagine standing in that place.",
-        "Pick yes, no, or not sure."
-      ],
-      "feedback": {
-        "yes": "Good observation! Let us look closer.",
-        "no": "Nice noticing! Let us see why.",
-        "not_sure": "Let us find out together!"
-      },
-      "creation": null
-    },
-    {
-      "n": 4,
-      "input": {
-        "kind": "multi_chips",
-        "min": 1,
-        "max": 4,
-        "chips": [
-          {"id": "red", "label": "Red"},
-          {"id": "yellow", "label": "Yellow"},
-          {"id": "green", "label": "Green"},
-          {"id": "blue", "label": "Blue"}
-        ]
-      },
-      "text": "Sunlight hides every color. Tap the colors you see.",
-      "image_query": "prism sunlight",
-      "image_source": "wikimedia",
-      "sets_path": false,
-      "path_map": null,
-      "default_path": null,
-      "guess_step": false,
-      "ai_on_answer": false,
-      "show_ai_comment": false,
-      "canned_ai": null,
-      "clues": [
-        "Look at the rainbow band from the prism.",
-        "Count the bright colors in the beam.",
-        "Tap every color you can spot."
-      ],
-      "feedback": {
-        "red": "You spotted the hidden colors!",
-        "yellow": "You spotted the hidden colors!",
-        "green": "You spotted the hidden colors!",
-        "blue": "You spotted the hidden colors!"
-      },
-      "creation": null
-    },
-    {
-      "n": 5,
-      "input": {
-        "kind": "ack"
-      },
-      "text": "Blue light bounces most in air, so we see it everywhere.",
-      "image_query": "blue sky sunlight",
-      "image_source": "wikimedia",
-      "sets_path": false,
-      "path_map": null,
-      "default_path": null,
-      "guess_step": false,
-      "ai_on_answer": false,
-      "show_ai_comment": false,
-      "canned_ai": null,
-      "clues": [
-        "Sunlight has all colors mixed together.",
-        "Tiny bits of air bounce blue light.",
-        "Tap Got it to try a puzzle."
-      ],
-      "feedback": null,
-      "creation": null
-    },
-    {
-      "n": 6,
-      "input": {
-        "kind": "chips",
-        "min": 1,
-        "max": 1,
-        "chips": [
-          {"id": "farther", "label": "Light travels farther, so blue gets lost."},
-          {"id": "sun_cools", "label": "The sun cools down at night."},
-          {"id": "oceans_red", "label": "The ocean turns red at sunset."}
-        ]
-      },
-      "text": "Why is the sunset red?",
-      "image_query": "sunset red sky",
-      "image_source": "wikimedia",
-      "sets_path": false,
-      "path_map": null,
-      "default_path": null,
-      "guess_step": false,
-      "ai_on_answer": false,
-      "show_ai_comment": false,
-      "canned_ai": null,
-      "clues": [
-        "At sunset, sunlight travels through more air.",
-        "Blue light bounces away before reaching us.",
-        "Red light keeps going straight to our eyes."
-      ],
-      "feedback": {
-        "farther": "Spot on! Red light reaches our eyes.",
-        "sun_cools": "Actually, blue light bounced away first!",
-        "oceans_red": "Actually, sunlight traveled farther through air!"
-      },
-      "creation": null
-    }
-  ],
-  "next_cards": [
-    {
-      "id": "moon",
-      "label": "Invent a moon animal",
-      "image_query": "moon surface craters",
-      "image_source": "nasa",
-      "topic_id": "moon-animal"
-    },
-    {
-      "id": "clouds",
-      "label": "Why are clouds white?",
-      "image_query": "white clouds sky",
-      "image_source": "wikimedia",
-      "topic_id": null
-    },
-    {
-      "id": "rainbow",
-      "label": "What makes a rainbow?",
-      "image_query": "rainbow sky",
-      "image_source": "wikimedia",
-      "topic_id": null
-    }
-  ]
+ "id": "sky-blue",
+ "title": "Why is the sky blue?",
+ "next_text": "What do you want to find out next?",
+ "steps": [
+  {
+   "n": 1,
+   "input": {
+    "kind": "chips",
+    "min": 1,
+    "max": 1,
+    "chips": [
+     {
+      "id": "sea",
+      "label": "The sea",
+      "own_idea": false
+     },
+     {
+      "id": "paint",
+      "label": "Paint",
+      "own_idea": false
+     },
+     {
+      "id": "air",
+      "label": "The air",
+      "own_idea": false
+     },
+     {
+      "id": "own",
+      "label": "My own idea",
+      "own_idea": true
+     }
+    ]
+   },
+   "text": "Why do you think the sky is blue?",
+   "image_query": "blue sky",
+   "image_source": "wikimedia",
+   "sets_path": true,
+   "path_map": {
+    "sea": "sea",
+    "paint": "paint",
+    "air": "air",
+    "own": "own"
+   },
+   "default_path": "air",
+   "guess_step": true,
+   "ai_on_answer": true,
+   "show_ai_comment": false,
+   "canned_ai": null,
+   "clues": [
+    "Look up outside on a sunny day.",
+    "Think about what fills the space above us.",
+    "Pick any guess or draw your own idea."
+   ],
+   "feedback": {
+    "sea": "The sea and sky do look alike!",
+    "paint": "It really looks like blue paint!",
+    "air": "Air is everywhere above us!",
+    "own": "What a creative idea!"
+   },
+   "creation": null
+  },
+  {
+   "n": 2,
+   "input": {
+    "kind": "ack"
+   },
+   "text": {
+    "sea": "The sea and sky look alike, so let us test it.",
+    "paint": "The sky looks painted blue, so let us test it.",
+    "air": "Air fills the whole sky, so let us test it.",
+    "own": "That is a clever idea, so let us test it."
+   },
+   "image_query": "blue sky clouds",
+   "image_source": "wikimedia",
+   "sets_path": false,
+   "path_map": null,
+   "default_path": null,
+   "guess_step": false,
+   "ai_on_answer": false,
+   "show_ai_comment": true,
+   "canned_ai": {
+    "praise": "What an awesome sky idea!",
+    "question": "Does the sky ever change color?"
+   },
+   "clues": [
+    "Every great scientist tests their idea.",
+    "Think about how we can check it.",
+    "Tap Got it to run the test."
+   ],
+   "feedback": null,
+   "creation": null
+  },
+  {
+   "n": 3,
+   "input": {
+    "kind": "chips",
+    "min": 1,
+    "max": 1,
+    "chips": [
+     {
+      "id": "yes",
+      "label": "Yes"
+     },
+     {
+      "id": "no",
+      "label": "No"
+     },
+     {
+      "id": "not_sure",
+      "label": "Not sure"
+     }
+    ]
+   },
+   "text": {
+    "sea": "Is the sky blue over a dry desert?",
+    "paint": "Is the sky always the same blue color?",
+    "air": "Does a glass of air look blue?",
+    "own": "Does the sky stay blue at sunset?"
+   },
+   "image_query": {
+    "sea": "desert blue sky",
+    "paint": "sunset red sky",
+    "air": "earth atmosphere",
+    "own": "sunset red sky"
+   },
+   "image_source": "wikimedia",
+   "sets_path": false,
+   "path_map": null,
+   "default_path": null,
+   "guess_step": false,
+   "ai_on_answer": false,
+   "show_ai_comment": false,
+   "canned_ai": null,
+   "clues": [
+    "Look closely at the picture.",
+    "Imagine standing in that place.",
+    "Pick yes, no, or not sure."
+   ],
+   "feedback": {
+    "yes": "Good observation! Let us look closer.",
+    "no": "Nice noticing! Let us see why.",
+    "not_sure": "Let us find out together!"
+   },
+   "creation": null
+  },
+  {
+   "n": 4,
+   "input": {
+    "kind": "multi_chips",
+    "min": 1,
+    "max": 4,
+    "chips": [
+     {
+      "id": "red",
+      "label": "Red"
+     },
+     {
+      "id": "yellow",
+      "label": "Yellow"
+     },
+     {
+      "id": "green",
+      "label": "Green"
+     },
+     {
+      "id": "blue",
+      "label": "Blue"
+     }
+    ]
+   },
+   "text": "Sunlight hides every color. Tap the colors you see.",
+   "image_query": "prism sunlight",
+   "image_source": "wikimedia",
+   "sets_path": false,
+   "path_map": null,
+   "default_path": null,
+   "guess_step": false,
+   "ai_on_answer": false,
+   "show_ai_comment": false,
+   "canned_ai": null,
+   "clues": [
+    "Look at the rainbow band from the prism.",
+    "Count the bright colors in the beam.",
+    "Tap every color you can spot."
+   ],
+   "feedback": {
+    "red": "You spotted the hidden colors!",
+    "yellow": "You spotted the hidden colors!",
+    "green": "You spotted the hidden colors!",
+    "blue": "You spotted the hidden colors!"
+   },
+   "creation": null
+  },
+  {
+   "n": 5,
+   "input": {
+    "kind": "ack"
+   },
+   "text": "Blue light bounces most in air, so we see it everywhere.",
+   "image_query": "blue sky sunlight",
+   "image_source": "wikimedia",
+   "sets_path": false,
+   "path_map": null,
+   "default_path": null,
+   "guess_step": false,
+   "ai_on_answer": false,
+   "show_ai_comment": false,
+   "canned_ai": null,
+   "clues": [
+    "Sunlight has all colors mixed together.",
+    "Tiny bits of air bounce blue light.",
+    "Tap Got it to try a puzzle."
+   ],
+   "feedback": null,
+   "creation": null
+  },
+  {
+   "n": 6,
+   "input": {
+    "kind": "chips",
+    "min": 1,
+    "max": 1,
+    "chips": [
+     {
+      "id": "farther",
+      "label": "Light travels farther, so blue gets lost."
+     },
+     {
+      "id": "sun_cools",
+      "label": "The sun cools down at night."
+     },
+     {
+      "id": "oceans_red",
+      "label": "The ocean turns red at sunset."
+     }
+    ]
+   },
+   "text": "Why is the sunset red?",
+   "image_query": "sunset red sky",
+   "image_source": "wikimedia",
+   "sets_path": false,
+   "path_map": null,
+   "default_path": null,
+   "guess_step": false,
+   "ai_on_answer": false,
+   "show_ai_comment": false,
+   "canned_ai": null,
+   "clues": [
+    "At sunset, sunlight travels through more air.",
+    "Blue light bounces away before reaching us.",
+    "Red light keeps going straight to our eyes."
+   ],
+   "feedback": {
+    "farther": "Spot on! Red light reaches our eyes.",
+    "sun_cools": "Actually, blue light bounced away first!",
+    "oceans_red": "Actually, sunlight traveled farther through air!"
+   },
+   "creation": null
+  }
+ ],
+ "next_cards": [
+  {
+   "id": "moon_animal",
+   "label": "Invent a moon animal",
+   "image_query": "moon surface craters",
+   "image_source": "wikimedia",
+   "topic_id": "moon-animal"
+  },
+  {
+   "id": "clouds_white",
+   "label": "Why are clouds white?",
+   "image_query": "white cumulus clouds",
+   "image_source": "wikimedia",
+   "topic_id": "clouds-white"
+  },
+  {
+   "id": "rainbow",
+   "label": "What is a rainbow?",
+   "image_query": "rainbow sky",
+   "image_source": "wikimedia",
+   "topic_id": "rainbow"
+  }
+ ]
 }
-

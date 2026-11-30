@@ -150,3 +150,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tools .meter{flex:1;min-width:60px}
 .deck .clue{background:var(--a-tint)}
 @media(prefers-reduced-motion:reduce){.scard,.himg img,.bot.scanning,.himg.loading::before{animation:none}}
+
+/* ---------- Conclusion card ---------- */
+.learned{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:8px}
+.learned li{display:flex;gap:10px;align-items:flex-start;background:var(--a-tint);border-radius:1rem;padding:10px 14px;font-weight:700}
+.learned li span{color:var(--a-deep)}
+.next-h{font-family:Fraunces,Georgia,serif;font-size:1.3rem;margin:16px 0 8px}
+
+.chip.wrong{opacity:.45;border-style:dotted;filter:grayscale(.6);text-decoration:line-through}
+
+.making{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:24px;background:rgba(10,18,36,.92);color:#fff;animation:fadein .25s}
+.making .bot{width:72px;height:72px;font-size:2.4rem}.making .mq{font-family:Fraunces,serif;font-size:1.4rem;max-width:420px;margin:0}.making .mt{margin:0;color:#cfe8ea}
+.mcards{display:flex;gap:10px;margin-top:10px}.mcards i{width:56px;height:76px;border-radius:12px;background:linear-gradient(90deg,#1d3358 25%,#2c4a7c 50%,#1d3358 75%);background-size:200% 100%;animation:sh 1.2s linear infinite;transform:rotate(calc((var(--n,0) - 1)*6deg))}
+.mcards i:nth-child(1){--n:0}.mcards i:nth-child(3){--n:2}
+@media(prefers-reduced-motion:reduce){.mcards i{animation:none}}

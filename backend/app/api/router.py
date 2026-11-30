@@ -167,8 +167,36 @@ async def post_answer(session_id: str, body: AnswerRequest) -> dict:
 
 @router.post("/sessions/{session_id}/clue")
 async def post_clue(session_id: str, body: ClueRequest) -> dict:
-    # Phase 4 implementation
-    raise HTTPException(status_code=501, detail="Clues implemented in Phase 4")
+    from app import db as _db
+
+    row = await session_store.get_session(session_id)
+    topic_id, step, level = row["topic"], row["step"], row["clue_level"]
+    if step == 7 or row.get("completed_at") is not None:
+        raise HTTPException(status_code=409, detail={"error": {"code": "session_completed", "message": "Session already completed."}})
+    if body.card_id != f"{topic_id}:{step}":
+        raise HTTPException(status_code=409, detail={"error": {"code": "stale_card", "message": "Card id does not match current card."}})
+    clues = (get_topic(topic_id)["steps"][step - 1].get("clues") or [])
+    if not clues or level >= min(3, len(clues)):
+        raise HTTPException(status_code=422, detail={"error": {"code": "invalid_answer", "message": "No more clues.", "reason": "clues_exhausted"}})
+    upd = await _db.fetch_one(
+        "UPDATE sessions SET clue_level = clue_level + 1 WHERE id = %s AND clue_level = %s RETURNING clue_level",
+        (session_id, level),
+    )
+    if upd is None:
+        raise HTTPException(status_code=409, detail={"error": {"code": "stale_card", "message": "Clue already taken."}})
+    new = upd["clue_level"]
+    await emit(session_id, "clue_used", step, {"level": new})
+    return {"level": new, "text": clues[new - 1], "used": new, "remaining": 3 - new, "reveal_available": new >= 3}
+
+
+@router.post("/sessions/{session_id}/fallback")
+async def post_fallback(session_id: str, body: dict | None = None) -> dict:
+    row = await session_store.get_session(session_id)
+    reason = (body or {}).get("reason", "timeout")
+    if reason not in ("image", "timeout", "ai"):
+        reason = "timeout"
+    await emit(session_id, "fallback_card_shown", row["step"], {"reason": reason})
+    return {"ok": True}
 
 
 # ---------------------------------------------------------------------------
