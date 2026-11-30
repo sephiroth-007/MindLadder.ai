@@ -30,3 +30,10 @@ To reset all session and event data on `localhost`:
 ./database/reset.sh
 ```
 
+## Hosted PostgreSQL (Supabase / Render)
+
+- Require SSL on the connection string: `postgresql://<user>:<pass>@<host>:5432/<db>?sslmode=require` (pass `DATABASE_URL` via environment variable; never commit it).
+- Keep the backend connection pool max size at `10` (fits free/starter hosted Postgres connection limits).
+- Run `./database/migrate.sh` against the hosted `DATABASE_URL` before starting the backend.
+
+
